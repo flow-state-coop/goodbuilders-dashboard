@@ -44,8 +44,14 @@ export const FLOW_UPDATED_EVENTS_QUERY = gql`
 `;
 
 export const COUNCIL_VOTERS_QUERY = gql`
-  query CouncilVoters($councilId: String!) {
-    voters(where: { flowCouncil: $councilId }, first: 1000) {
+  query CouncilVoters($councilId: String!, $first: Int!, $skip: Int!) {
+    voters(
+      where: { flowCouncil: $councilId }
+      first: $first
+      skip: $skip
+      orderBy: account
+      orderDirection: asc
+    ) {
       account
       votingPower
     }

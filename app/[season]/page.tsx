@@ -74,12 +74,22 @@ async function fetchPool(poolId: string): Promise<PoolData> {
 async function fetchCouncilVoters(
   council: string,
 ): Promise<CouncilVoterData[]> {
-  const data = await request<{ voters: CouncilVoterData[] }>(
-    FLOW_COUNCIL_SUBGRAPH,
-    COUNCIL_VOTERS_QUERY,
-    { councilId: council },
-  );
-  return data.voters;
+  const all: CouncilVoterData[] = [];
+  let skip = 0;
+  const pageSize = 1000;
+
+  while (true) {
+    const data = await request<{ voters: CouncilVoterData[] }>(
+      FLOW_COUNCIL_SUBGRAPH,
+      COUNCIL_VOTERS_QUERY,
+      { councilId: council, first: pageSize, skip },
+    );
+    all.push(...data.voters);
+    if (data.voters.length < pageSize) break;
+    skip += pageSize;
+  }
+
+  return all;
 }
 
 async function fetchRecipients(council: string): Promise<SubgraphRecipient[]> {
