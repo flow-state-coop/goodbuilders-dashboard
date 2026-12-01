@@ -106,9 +106,33 @@ const SEASON_4: SeasonConfig = {
   fetchProfiles: true,
 };
 
-export const SEASONS: SeasonConfig[] = [SEASON_4, SEASON_3];
+const SEASON_5: SeasonConfig = {
+  id: "s5",
+  label: "Season 5",
+  chainId: 42220,
+  council: "0x889e0aadaa3f8b28a794ef70da147827c620a590",
+  distributionPool: "0x9ac1de32dc9f9883d06a427667918324456bf398",
+  superApp: "0xbbce40ed7773d1b6a9258bdabc42698f377b785f",
+  superToken: "0x62b8b11039fcfe5ab0c56e502b1c372a3d2a9c7a",
+  epochs: [
+    { number: 1, start: 1794787200, end: 1795996799 },
+    { number: 2, start: 1795996800, end: 1797206399 },
+    { number: 3, start: 1797206400, end: 1798415999 },
+    { number: 4, start: 1798416000, end: 1799625599 },
+    { number: 5, start: 1799625600, end: 1800835199 },
+    { number: 6, start: 1800835200, end: 1802044799 },
+  ],
+  mode: "platform",
+  mentorGroupName: "Mentors",
+  defaultGroupLabel: "Community",
+  trackRemovals: false,
+  fetchPlatformGroups: true,
+  fetchProfiles: true,
+};
 
-export const DEFAULT_SEASON_ID = "s4";
+export const SEASONS: SeasonConfig[] = [SEASON_5, SEASON_4, SEASON_3];
+
+export const DEFAULT_SEASON_ID = "s5";
 
 export function getSeason(id: string): SeasonConfig | undefined {
   return SEASONS.find((s) => s.id === id);
