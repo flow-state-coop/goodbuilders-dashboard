@@ -110,7 +110,7 @@ const SEASON_4: SeasonConfig = {
 // Derived rather than listed: every season that drifted did so because the
 // dates were retyped here, and one stale row silently re-buckets votes into
 // the wrong epoch.
-const S5_EPOCH_ANCHOR = 1795003200; // 2026-11-18 12:00 UTC
+const S5_EPOCH_ANCHOR = 1795002600; // 2026-11-18 11:50 UTC (see jobs/lib/gb5/constants.ts)
 const S5_EPOCH_INTERVAL = 1_209_600; // 14 days
 const S5_EPOCH_COUNT = 6;
 
