@@ -106,6 +106,23 @@ const SEASON_4: SeasonConfig = {
   fetchProfiles: true,
 };
 
+// Same boundary the gb5-rollover job closes on (jobs/lib/gb5/constants.ts).
+// Derived rather than listed: every season that drifted did so because the
+// dates were retyped here, and one stale row silently re-buckets votes into
+// the wrong epoch.
+const S5_EPOCH_ANCHOR = 1795003200; // 2026-11-18 12:00 UTC
+const S5_EPOCH_INTERVAL = 1_209_600; // 14 days
+const S5_EPOCH_COUNT = 6;
+
+const S5_EPOCHS: EpochConfig[] = Array.from(
+  { length: S5_EPOCH_COUNT },
+  (_, i) => ({
+    number: i + 1,
+    start: S5_EPOCH_ANCHOR + i * S5_EPOCH_INTERVAL,
+    end: S5_EPOCH_ANCHOR + (i + 1) * S5_EPOCH_INTERVAL - 1,
+  }),
+);
+
 const SEASON_5: SeasonConfig = {
   id: "s5",
   label: "Season 5",
@@ -114,14 +131,7 @@ const SEASON_5: SeasonConfig = {
   distributionPool: "0x9ac1de32dc9f9883d06a427667918324456bf398",
   superApp: "0xbbce40ed7773d1b6a9258bdabc42698f377b785f",
   superToken: "0x62b8b11039fcfe5ab0c56e502b1c372a3d2a9c7a",
-  epochs: [
-    { number: 1, start: 1794787200, end: 1795996799 },
-    { number: 2, start: 1795996800, end: 1797206399 },
-    { number: 3, start: 1797206400, end: 1798415999 },
-    { number: 4, start: 1798416000, end: 1799625599 },
-    { number: 5, start: 1799625600, end: 1800835199 },
-    { number: 6, start: 1800835200, end: 1802044799 },
-  ],
+  epochs: S5_EPOCHS,
   mode: "platform",
   mentorGroupName: "Mentors",
   defaultGroupLabel: "Community",
